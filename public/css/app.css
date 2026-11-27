@@ -1,0 +1,1557 @@
+/* ============================================================================
+ * e-Absence - Feuille de styles de l'application
+ * Charte graphique reprise du projet de reference (variables + composants),
+ * servie en fichier statique : aucune compilation npm / Vite necessaire.
+ * ============================================================================ */
+
+/* ============================================================================
+ * e-Absence — Variables de la charte graphique
+ * Palette et typographie de l'application (vert institutionnel #0b3d2e)
+ *
+ * Mapping couleurs :
+ *   --ea-primary  -> vert institutionnel (actions, liens, focus, sidebar)
+ *   --ea-success  -> vert clair (demande acceptée)
+ *   --ea-danger   -> rouge (demande refusée)
+ *   --ea-warning  -> ambre (demande en attente)
+ *   --ea-info     -> bleu (messages informatifs)
+ *   --ea-dark      -> vert foncé (sidebar, footer, titres, en-têtes)
+ * ============================================================================ */
+
+:root {
+  /* ── Palette institutionnelle ── */
+  --ea-primary:       #0b3d2e;
+  --ea-primary-dark:  #082e23;
+  --ea-primary-light: #e6efea;
+  --ea-primary-rgb:   11, 61, 46;
+
+  --ea-accent:        #dc2626;
+  --ea-accent-dark:   #b91c1c;
+  --ea-accent-light:  #fee2e2;
+  --ea-accent-rgb:    220, 38, 38;
+
+  --ea-warning:       #b45309;
+  --ea-warning-dark:  #92400e;
+  --ea-warning-light: #fef3c7;
+  --ea-warning-rgb:   180, 83, 9;
+
+  --ea-info:          #1d4ed8;
+  --ea-info-light:    #dbeafe;
+  --ea-info-rgb:      29, 78, 216;
+
+  --ea-success:       #047857;
+  --ea-success-light: #d1fae5;
+  --ea-success-rgb:   4, 120, 87;
+
+  --ea-danger:        #dc2626;
+  --ea-danger-light:  #fee2e2;
+
+  --ea-secondary:     #5d7168;
+  --ea-secondary-rgb: 93, 113, 104;
+
+  /* Vert institutionnel : sidebar, footer, titres, en-têtes de tableau */
+  --ea-dark:          #0b3d2e;
+  --ea-dark-rgb:      11, 61, 46;
+
+  --ea-muted:         #e7efea;
+  --ea-muted-fg:      #5d7168;
+  --ea-border:        rgba(11, 61, 46, 0.11);
+
+  --ea-surface:       #f8faf9;
+  --ea-body-bg:       #eef3f0;
+  --ea-white:         #ffffff;
+
+  /* Liseré drapeau (vert / rouge, étoile jaune) — clin d'œil visuel ponctuel */
+  --ea-flag-stripe: linear-gradient(90deg,
+    #009A00 0%, #009A00 46%,
+    #EFC030 46%, #EFC030 54%,
+    #EF3340 54%, #EF3340 100%);
+
+  /* ── Typographie (polices auto-hébergées, aucun appel externe) ── */
+  --ea-font-heading:  'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --ea-font-body:     'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --ea-font-mono:     'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Racine relevée (16px -> 21px, soit +31%) : comme la quasi-totalité des
+     tailles ci-dessous et des composants .ea-* sont exprimées en rem, ce
+     seul réglage agrandit proportionnellement tout le texte du site (et les
+     espacements Bootstrap, également en rem, respirent aussi davantage).
+     Le 24px testé juste avant serrait trop les tableaux ; revenu à un cran
+     plus mesuré tout en restant nettement au-dessus de l'origine (16px). */
+  --ea-font-size-root: 19px;
+  /* Le gabarit Materio fixe font-size sur :root via sa propre variable
+     --bs-root-font-size (spécificité :root > élément html — la règle
+     `html { font-size: var(--ea-font-size-root) }` ci-dessous ne suffit
+     donc pas seule à la emporter). On reprend la main sur cette variable
+     précise pour que la racine soit *réellement* relevée. */
+  --bs-root-font-size: 19px;
+  --ea-font-size-base: 0.9375rem;  /* 15px à la racine d'origine (16px) */
+  --ea-font-size-sm:   0.8125rem;
+  --ea-font-size-xs:   0.75rem;
+  --ea-font-size-lg:   1.0625rem;
+
+  --ea-line-height:    1.5;
+  --ea-line-height-sm: 1.25;
+
+  /* ── Espacements ── */
+  --ea-spacer:         1rem;
+  --ea-spacer-sm:      0.5rem;
+  --ea-spacer-lg:      1.5rem;
+  --ea-spacer-xl:      2rem;
+
+  /* ── Rayons de bordure ── */
+  --ea-radius:         0.5rem;     /* 8px */
+  --ea-radius-sm:      0.25rem;    /* 4px */
+  --ea-radius-lg:      0.5rem;     /* 8px */
+  --ea-radius-xl:      0.75rem;    /* 12px */
+  --ea-radius-pill:    50rem;
+
+  /* ── Ombres (cartes à bordure fine, ombre discrète) ── */
+  --ea-shadow-sm:      0 1px 2px rgba(11, 61, 46, 0.05);
+  --ea-shadow:         0 0.5rem 1rem rgba(11, 61, 46, 0.08);
+  --ea-shadow-lg:      0 1rem 3rem rgba(11, 61, 46, 0.12);
+
+  /* ── Transitions ── */
+  --ea-transition:     all 0.2s ease-in-out;
+}
+
+/* ============================================================================
+ * Bootstrap 5 variable overrides via CSS custom properties
+ *
+ * Le gabarit Materio (core.css) déclare ses propres teintes SaaS par défaut
+ * (--bs-success: #56ca00, --bs-warning: #ffb400, --bs-danger: #ff4c51…) sur
+ * :root. On les remplace ici, globalement, par la palette exacte de la
+ * palette de l'application : comme toutes les utilitaires Bootstrap (.bg-success,
+ * .text-danger, .btn-warning, .border-info, bg-opacity-*…) sont générées à
+ * partir de rgba(var(--bs-*-rgb), opacity), ce seul bloc suffit à aligner
+ * badges, boutons et alertes sur toute l'application.
+ * ============================================================================ */
+:root {
+  --bs-primary: var(--ea-primary);
+  --bs-primary-rgb: var(--ea-primary-rgb);
+  --bs-secondary: var(--ea-secondary);
+  --bs-secondary-rgb: var(--ea-secondary-rgb);
+  --bs-success: var(--ea-success);
+  --bs-success-rgb: var(--ea-success-rgb);
+  --bs-warning: var(--ea-warning);
+  --bs-warning-rgb: var(--ea-warning-rgb);
+  --bs-danger: var(--ea-accent);
+  --bs-danger-rgb: var(--ea-accent-rgb);
+  --bs-info: var(--ea-info);
+  --bs-info-rgb: var(--ea-info-rgb);
+
+  /* Teintes "subtiles" (fonds d'alerte, badges bg-*-subtle) — pastels des badges de statut */
+  --bs-success-bg-subtle: var(--ea-success-light);
+  --bs-success-text-emphasis: var(--ea-success);
+  --bs-warning-bg-subtle: var(--ea-warning-light);
+  --bs-warning-text-emphasis: var(--ea-warning);
+  --bs-danger-bg-subtle: var(--ea-accent-light);
+  --bs-danger-text-emphasis: var(--ea-accent);
+  --bs-info-bg-subtle: var(--ea-info-light);
+  --bs-info-text-emphasis: var(--ea-info);
+
+  /* Rayons — échelle de 0.5rem, plutôt que celle du gabarit Materio */
+  --bs-border-radius: var(--ea-radius);
+  --bs-border-radius-sm: var(--ea-radius-sm);
+  --bs-border-radius-lg: var(--ea-radius-lg);
+  --bs-border-radius-xl: var(--ea-radius-xl);
+}
+
+.btn-primary,
+.bg-primary {
+  --bs-primary: var(--ea-primary);
+  --bs-primary-rgb: var(--ea-primary-rgb);
+}
+
+/* ============================================================================
+ * e-Absence — Composants de l'interface
+ * Styles institutionnels : sidebar branding, footer, bandeau stats,
+ * composants spécifiques à la charte BF
+ * ============================================================================ */
+
+/* ── Typographie globale ── */
+html {
+  font-size: var(--ea-font-size-root, 16px);
+}
+
+body {
+  font-family: var(--ea-font-body);
+  font-size: var(--ea-font-size-base);
+  line-height: var(--ea-line-height);
+  color: #333;
+  background-color: var(--ea-body-bg);
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--ea-font-heading);
+  font-weight: 700;
+  color: var(--ea-dark);
+}
+
+/* ── Neutralise la casse "capitalize" imposée par le gabarit Materio sur les
+   boutons/onglets — on conserve la casse telle qu'écrite,
+   plus adaptée au français (pas de majuscule à chaque mot). ── */
+.btn,
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+  text-transform: none;
+}
+
+/* ── Override Bootstrap Primary ── */
+.btn-primary {
+  background-color: var(--ea-primary) !important;
+  border-color: var(--ea-primary) !important;
+  color: #fff !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--ea-primary-dark) !important;
+  border-color: var(--ea-primary-dark) !important;
+}
+.btn-primary:active {
+  background-color: #081b38 !important;
+  border-color: #081b38 !important;
+}
+
+.btn-outline-primary {
+  color: var(--ea-primary) !important;
+  border-color: var(--ea-primary) !important;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--ea-primary) !important;
+  color: #fff !important;
+}
+
+.bg-primary {
+  background-color: var(--ea-primary) !important;
+}
+
+.text-primary {
+  color: var(--ea-primary) !important;
+}
+
+/* ── Override Bootstrap Danger/Accent ── */
+.btn-danger {
+  background-color: var(--ea-accent) !important;
+  border-color: var(--ea-accent) !important;
+}
+.btn-danger:hover {
+  background-color: var(--ea-accent-dark) !important;
+  border-color: var(--ea-accent-dark) !important;
+}
+
+.bg-danger {
+  background-color: var(--ea-accent) !important;
+}
+
+.text-danger {
+  color: var(--ea-accent) !important;
+}
+
+/* ── Override Bootstrap Warning ── */
+.btn-warning {
+  background-color: var(--ea-warning) !important;
+  border-color: var(--ea-warning) !important;
+  color: #fff !important;
+}
+.btn-warning:hover {
+  background-color: var(--ea-warning-dark) !important;
+  border-color: var(--ea-warning-dark) !important;
+}
+
+.bg-warning {
+  background-color: var(--ea-warning) !important;
+}
+
+/* ── Barre latérale (fond vert institutionnel) ── */
+:root {
+  /* Largeur en px (pas en rem) pour rester indépendante du relevage de la
+     police racine ci-dessus. 340px serrait trop le reste de la page ;
+     redescendue à 300px — toujours nettement plus large que les 240px
+     d'origine, sans grignoter l'espace des tableaux. */
+  --bs-menu-width: 300px;
+  --ea-sidebar-bg: #0b3d2e;
+}
+
+.ea-sidebar {
+  background-color: var(--ea-sidebar-bg) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bloc marque */
+.ea-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.15rem 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ea-sidebar__brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.ea-sidebar__brand-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ea-radius);
+  background-color: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ea-sidebar__brand-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ea-sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ea-sidebar__brand-title {
+  font-family: var(--ea-font-heading);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1;
+}
+
+.ea-sidebar__brand-subtitle {
+  font-family: var(--ea-font-body);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.3;
+  margin-top: 0.25rem;
+}
+
+.ea-sidebar__toggle {
+  margin-left: auto;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Navigation */
+.ea-sidebar__nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+  /* Barre de défilement discrète, fondue dans le bleu marine du sidebar
+     (Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+/* Chromium / Edge / Safari */
+.ea-sidebar__nav::-webkit-scrollbar {
+  width: 6px;
+}
+.ea-sidebar__nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ea-sidebar__nav::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+.ea-sidebar__nav:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.ea-sidebar__section-label {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--ea-font-heading);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.ea-sidebar__section-label:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+.ea-sidebar__nav .ea-sidebar__section-label + .ea-sidebar__link,
+.ea-sidebar__nav > .ea-sidebar__link:first-child {
+  margin-top: 0.35rem;
+}
+
+.ea-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 2px;
+  border-radius: var(--ea-radius);
+  font-size: 0.825rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: var(--ea-transition);
+}
+
+.ea-sidebar__link:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.ea-sidebar__link.is-active {
+  color: #fff;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+.ea-sidebar__icon {
+  flex-shrink: 0;
+  width: 15px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+.ea-sidebar__link.is-active .ea-sidebar__icon,
+.ea-sidebar__link:hover .ea-sidebar__icon {
+  color: #fff;
+}
+
+.ea-sidebar__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ea-sidebar__chevron {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.ea-sidebar__badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.3rem;
+  border-radius: 50%;
+  background-color: var(--ea-warning-dark);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ea-sidebar__badge--danger {
+  background-color: var(--ea-accent);
+}
+
+/* Pied de sidebar */
+.ea-sidebar__footer {
+  flex-shrink: 0;
+  padding: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ea-sidebar__footer form {
+  margin: 0;
+}
+
+/* ── Footer institutionnel ── */
+.footer-institutional {
+  background-color: var(--ea-dark);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.875rem;
+}
+
+.footer-institutional h5,
+.footer-institutional h1 {
+  color: #fff;
+  font-family: var(--ea-font-heading);
+}
+
+.footer-institutional .footer-link {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  display: block;
+  padding: 0.25rem 0;
+  transition: var(--ea-transition);
+}
+
+.footer-institutional .footer-link:hover {
+  color: var(--ea-warning);
+  padding-left: 0.25rem;
+}
+
+.footer-institutional .footer-copyright {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 1rem 0;
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── Bandeau de statistiques (stats-banner) ── */
+.stats-banner {
+  background: linear-gradient(135deg, var(--ea-primary) 0%, var(--ea-accent) 100%);
+  padding: 1.5rem 0;
+  margin-bottom: 1.5rem;
+  border-radius: var(--ea-radius-lg);
+}
+
+.stats-banner .stat-value {
+  font-family: var(--ea-font-heading);
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.stats-banner .stat-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* ── Cartes de chiffres clés (stat-card / ea-kpi-card), style plat ── */
+.ea-kpi-card .card-body {
+  padding: 1.25rem;
+}
+
+.ea-kpi-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ea-muted-fg);
+}
+
+.ea-kpi-value {
+  font-family: var(--ea-font-body);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0.35rem 0 0;
+  color: var(--ea-dark);
+}
+
+.ea-kpi-value--success { color: var(--ea-success); }
+.ea-kpi-value--danger  { color: var(--ea-accent); }
+.ea-kpi-value--warning { color: var(--ea-warning); }
+
+.ea-kpi-sub {
+  font-size: 0.75rem;
+  color: var(--ea-muted-fg);
+  margin-top: 0.15rem;
+}
+
+.ea-kpi-trend.trend-up {
+  color: var(--ea-success);
+  font-size: 0.8rem;
+}
+.ea-kpi-trend.trend-down {
+  color: var(--ea-accent);
+  font-size: 0.8rem;
+}
+
+/* ── Étapes de processus (process-steps) ── */
+.process-step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--ea-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ea-font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0 auto 0.75rem;
+  box-shadow: 0 4px 12px rgba(var(--ea-primary-rgb), 0.3);
+}
+
+/* ── Feature card ── */
+.feature-card {
+  border: none;
+  border-radius: var(--ea-radius-lg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ea-shadow-lg);
+}
+
+.feature-card .feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+/* ── Badges de statut personnalisés ── */
+.badge-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35em 0.75em;
+  letter-spacing: 0.3px;
+}
+
+/* ── Pastilles douces (badge/status-pill) — fond teinté clair, texte saturé ──
+   Couleurs posées explicitement par variante (pas de bg-{variant} + bg-opacity-*) :
+   sur ce gabarit, .bg-{variant} réinitialise --bs-bg-opacity à 1 plus tard dans
+   core.css, ce qui neutralise l'opacité et rend le texte illisible (même teinte
+   que le fond). Voir badge.blade.php / status-pill.blade.php. */
+.ea-badge-soft {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.2px;
+  border: none;
+}
+.ea-badge-soft--primary   { background-color: var(--ea-primary-light);   color: var(--ea-primary); }
+.ea-badge-soft--secondary { background-color: var(--ea-muted);           color: var(--ea-muted-fg); }
+.ea-badge-soft--success   { background-color: var(--ea-success-light);   color: var(--ea-success); }
+.ea-badge-soft--warning   { background-color: var(--ea-warning-light);   color: var(--ea-warning); }
+.ea-badge-soft--danger    { background-color: var(--ea-accent-light);    color: var(--ea-accent); }
+.ea-badge-soft--info      { background-color: var(--ea-info-light);      color: var(--ea-info); }
+
+/* ── Navbar top (ea-header) — barre 56px, fond blanc, bordure basse fine ── */
+/* Le gabarit Materio compense le header fixe par un padding-top fixe
+   (1.875rem) sur le conteneur de contenu, calibré pour SA hauteur de header
+   d'origine. La nôtre est plus haute (police/paddings agrandis pour la
+   lisibilité) : cette compensation ne suffisait plus, et le contenu
+   démarrait caché sous le header (fil d'Ariane invisible tant qu'on n'avait
+   pas scrollé). On reprend la main avec la même sélectivité que la règle
+   d'origine (donc gagnante, chargée après core.css). */
+.layout-navbar-fixed .container-p-y:not([class^="pt-"]):not([class*=" pt-"]) {
+  padding-block-start: 96px !important;
+}
+
+.ea-header {
+  background-color: #fff !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--ea-border);
+  min-height: 56px;
+  /* PAS de width:100% ici : le header est en position:fixed (voir
+     layout-navbar-fixed) avec inset-inline-start décalé de la largeur de la
+     sidebar et inset-inline-end à 0 (hérité de core.css) — ces deux bords
+     suffisent à déterminer la largeur. Ajouter une largeur explicite la fait
+     s'additionner au décalage gauche et déborder hors de l'écran (la cloche
+     et le profil se retrouvaient positionnés au-delà du viewport, donc
+     invisibles). */
+  max-width: none;
+  margin: 0;
+  padding: 0 1.5rem;
+  border-radius: 0 !important;
+  z-index: 1030;
+  /* Bootstrap ne passe .navbar-expand-xl en "flex-wrap: nowrap" qu'à partir
+     de 1200px de VIEWPORT — pas de largeur disponible pour le header lui-même.
+     Une fois la sidebar élargie, la zone du header peut repasser sous ce
+     seuil sur un écran plus modeste, le contenu droit (cloche/profil)
+     retombe alors à la ligne et semble "collé à gauche". On fixe le
+     comportement flex nous-même, à toute largeur. */
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+}
+
+/* Materio donne à .navbar-nav-right un flex-basis:100% (hérité de l'ancien
+   gabarit où une barre de recherche y occupait l'espace restant). Cette
+   boîte s'étire donc sur toute la largeur ; sans justify-content:flex-end,
+   son contenu (cloche + profil) reste collé à SON bord gauche à elle,
+   c'est-à-dire loin à gauche du header malgré l'espace vide à droite. */
+.ea-header .navbar-nav-right {
+  display: flex !important;
+  justify-content: flex-end !important;
+  flex-shrink: 0;
+}
+
+.ea-header__bell {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ea-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ea-muted-fg);
+  transition: var(--ea-transition);
+}
+.ea-header__bell:hover {
+  color: var(--ea-dark);
+  background-color: var(--ea-muted);
+}
+.ea-header__bell i {
+  font-size: 1.05rem;
+}
+
+.ea-header__bell-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  background-color: var(--ea-accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ea-header__user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--ea-radius);
+  transition: var(--ea-transition);
+}
+.ea-header__user-trigger:hover {
+  background-color: var(--ea-muted);
+}
+
+.ea-header__avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--ea-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.7rem;
+  font-family: var(--ea-font-body);
+}
+
+.ea-header__user-meta {
+  flex-direction: column;
+  text-align: left;
+  line-height: 1;
+}
+
+.ea-header__user-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ea-dark);
+  line-height: 1;
+}
+
+.ea-header__user-role {
+  font-size: 0.65rem;
+  color: var(--ea-muted-fg);
+  margin-top: 0.2rem;
+  line-height: 1;
+}
+
+.ea-header__chevron {
+  color: var(--ea-muted-fg);
+  font-size: 0.7rem;
+}
+
+/* Menus déroulants du header (notifications, profil) pilotés par Alpine
+   (x-show), pas par le JS de dropdown Bootstrap. Or `.dropdown-menu` impose
+   display:none de façon inconditionnelle dans core.css (pas juste par
+   défaut / sans le modificateur .show) : quand Alpine retire l'attribut
+   style à l'ouverture, l'affichage retombe donc sur cette règle de classe et
+   le menu reste cru fermé, malgré open=true. On reprend la main ici avec
+   une règle plus spécifique ; l'état fermé initial reste garanti par le
+   style inline "display:none" rendu côté serveur, qu'Alpine bascule. */
+/* Panneau de notifications — compact, largeur fixe en px (indépendante du
+   relevage de la police) pour ne pas gonfler avec le reste du texte. */
+.ea-notif-panel {
+  width: 320px;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+}
+.ea-notif-panel__header {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ea-dark);
+  border-bottom: 1px solid var(--ea-border);
+}
+.ea-notif-panel__list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.ea-notif-panel__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--ea-border);
+  transition: var(--ea-transition);
+}
+.ea-notif-panel__item:last-child {
+  border-bottom: none;
+}
+.ea-notif-panel__item:hover {
+  background-color: var(--ea-muted);
+  color: inherit;
+}
+.ea-notif-panel__icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  margin-top: 0.1rem;
+}
+.ea-notif-panel__icon--warning { background-color: var(--ea-warning-light); color: var(--ea-warning); }
+.ea-notif-panel__icon--info    { background-color: var(--ea-info-light);    color: var(--ea-info); }
+.ea-notif-panel__icon--danger  { background-color: var(--ea-accent-light);  color: var(--ea-accent); }
+.ea-notif-panel__body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.ea-notif-panel__title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ea-dark);
+  line-height: 1.25;
+}
+.ea-notif-panel__text {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ea-muted-fg);
+  line-height: 1.3;
+  margin-top: 0.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ea-notif-panel__time {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--ea-muted-fg);
+  margin-top: 0.2rem;
+}
+.ea-notif-panel__empty {
+  margin: 0;
+  padding: 1.5rem 0.9rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ea-muted-fg);
+}
+
+.ea-header .dropdown-menu {
+  display: block;
+  /* `.dropdown-menu-end` n'aligne à droite (right:0) que via l'attribut
+     [data-bs-popper], posé par le JS de dropdown Bootstrap — absent ici
+     puisqu'Alpine pilote l'ouverture. Sans ça, le menu retombe sur
+     left:0 (par défaut) et s'ouvre vers la droite : maintenant que la
+     cloche/le profil sont bien collés au bord droit du header, le menu
+     déborde hors de l'écran. On force l'alignement à droite nous-mêmes. */
+  right: 0;
+  left: auto;
+}
+
+/* Repère de section dans l'en-tête : « DSI › Tableau de bord ».
+   C'est désormais le SEUL endroit où le titre de la page est affiché (plus
+   de <h1> répété dans le contenu) : le libellé complet doit donc rester
+   entièrement lisible, jamais tronqué par des points de suspension. */
+.ea-header__crumb {
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.ea-header__crumb-role {
+  font-family: var(--ea-font-mono);
+  font-size: 0.72rem;
+  color: var(--ea-muted-fg);
+  flex-shrink: 0;
+}
+.ea-header__crumb i {
+  font-size: 0.65rem;
+  color: var(--ea-border);
+  flex-shrink: 0;
+}
+.ea-header__crumb-label {
+  font-weight: 700;
+  color: var(--ea-dark);
+  /* Toujours sur une seule ligne : la bande du header est assez large, un
+     retour à la ligne ici double la hauteur du header pour rien. */
+  white-space: nowrap;
+}
+
+/* ── Tables (en-tête discret, libellé gris sur fond clair) ──
+   Densité propre à .table : la police racine a été relevée pour le confort de
+   lecture général, mais un tableau de données garde besoin d'une taille plus
+   resserrée que du texte courant, sinon il "déborde" visuellement et paraît
+   dézoomé/mal calé (colonnes en trop, retours à la ligne partout). */
+.table {
+  --bs-table-hover-bg: rgba(var(--ea-primary-rgb), 0.04);
+  font-size: 0.8rem;
+}
+
+.table > :not(caption) > * > * {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.table thead th {
+  font-family: var(--ea-font-body);
+  font-weight: 600;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ea-muted-fg);
+  background-color: var(--ea-muted);
+  border-bottom: 1px solid var(--ea-border);
+  white-space: nowrap;
+}
+
+/* ── Cartes (bordure fine, pas d'ombre marquée) ── */
+.card {
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-lg);
+  box-shadow: none;
+}
+
+.card-title {
+  font-family: var(--ea-font-heading);
+  font-weight: 600;
+  color: var(--ea-dark);
+}
+
+/* En-tête de carte compact — texte de corps, pas la grande police de titrage
+   (bordure basse fine, libellé semi-gras) */
+.ea-card-header {
+  padding: 0.85rem 1.25rem;
+  background-color: transparent;
+  border-bottom: 1px solid var(--ea-border);
+}
+
+.ea-card-title {
+  font-family: var(--ea-font-body) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--ea-dark) !important;
+}
+
+/* Sous-titre de page (le titre lui-même vit désormais dans le header, voir
+   .ea-header__crumb-label — plus de <h1> répété dans le contenu) */
+.ea-page-subtitle {
+  font-size: 0.85rem;
+  color: var(--ea-muted-fg);
+  margin-top: 0.15rem;
+}
+
+/* Bandeau d'alerte en ligne (ex: demandes d'abandon en attente sur le dashboard) */
+.ea-inline-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ea-radius);
+  border: 1px solid transparent;
+  font-size: 0.85rem;
+}
+
+.ea-inline-alert--warning {
+  background-color: var(--ea-warning-light);
+  border-color: rgba(var(--ea-warning-rgb), 0.3);
+  color: var(--ea-warning-dark);
+}
+.ea-inline-alert--warning i { color: var(--ea-warning); }
+
+.ea-inline-alert--info {
+  background-color: var(--ea-info-light);
+  border-color: rgba(var(--ea-info-rgb), 0.3);
+  color: var(--ea-info);
+}
+.ea-inline-alert--info i { color: var(--ea-info); }
+.ea-inline-alert__text {
+  color: var(--ea-dark);
+  white-space: pre-line;
+}
+
+.ea-inline-alert__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--ea-radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  transition: var(--ea-transition);
+}
+.ea-inline-alert__action:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+  color: inherit;
+}
+
+.ea-link-muted {
+  color: var(--ea-muted-fg) !important;
+}
+.ea-link-muted:hover {
+  color: var(--ea-dark) !important;
+}
+
+/* Bandeau "session ouverte" (tableau de bord point focal) — accent émeraude à gauche */
+.ea-session-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--ea-radius);
+  border: 1px solid var(--ea-success-light);
+  border-left: 4px solid var(--ea-success);
+  background-color: var(--ea-success-light);
+  flex-wrap: wrap;
+}
+.ea-session-banner__icon {
+  font-size: 1.25rem;
+  color: var(--ea-success);
+}
+.ea-session-banner__title {
+  font-weight: 600;
+  color: #065f46;
+}
+.ea-session-banner__subtitle {
+  font-size: 0.85rem;
+  color: #047857;
+}
+
+/* Aperçu des recommandations (tableau de bord point focal) */
+.ea-reco-overview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ea-reco-overview-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--ea-radius);
+  border: 1px solid var(--ea-border);
+  text-decoration: none;
+  color: inherit;
+  transition: var(--ea-transition);
+}
+.ea-reco-overview-item:hover {
+  border-color: rgba(var(--ea-primary-rgb), 0.3);
+  background-color: rgba(var(--ea-primary-rgb), 0.02);
+  color: inherit;
+}
+.ea-reco-overview-item__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ea-reco-overview-item__label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ea-dark);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ea-reco-overview-item__meta {
+  font-family: var(--ea-font-mono);
+  font-size: 0.7rem;
+  color: var(--ea-muted-fg);
+  margin: 0.15rem 0 0;
+}
+.ea-reco-overview-item__progress {
+  flex-shrink: 0;
+  width: 6rem;
+}
+.ea-reco-overview-item__taux {
+  display: block;
+  text-align: right;
+  font-family: var(--ea-font-mono);
+  font-size: 0.65rem;
+  color: var(--ea-muted-fg);
+  margin-top: 0.15rem;
+}
+.ea-reco-overview-item__chevron {
+  flex-shrink: 0;
+  color: var(--ea-muted-fg);
+}
+.ea-reco-overview-item:hover .ea-reco-overview-item__chevron {
+  color: var(--ea-primary);
+}
+
+/* ── Pagination (vue maison — voir AppServiceProvider) ── */
+.ea-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--ea-border);
+}
+.ea-pagination__summary {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ea-muted-fg);
+}
+.ea-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ea-pagination__item a,
+.ea-pagination__item span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.35rem;
+  border-radius: var(--ea-radius-sm);
+  font-size: 0.78rem;
+  color: var(--ea-muted-fg);
+  text-decoration: none;
+}
+.ea-pagination__item a:hover {
+  background-color: var(--ea-muted);
+  color: var(--ea-dark);
+}
+.ea-pagination__item--active span {
+  background-color: var(--ea-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.ea-pagination__item--disabled span {
+  color: var(--ea-border);
+}
+.ea-pagination__item--dots span {
+  color: var(--ea-border);
+}
+
+/* Fil d'Ariane — discret */
+.breadcrumb {
+  font-size: 0.8rem;
+}
+
+.breadcrumb-item a {
+  color: var(--ea-muted-fg);
+  text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ea-primary);
+}
+
+.breadcrumb-item.active {
+  color: var(--ea-dark);
+  font-weight: 600;
+}
+
+/* ── Auth pages ── */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ea-body-bg);
+  padding: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  border-radius: var(--ea-radius-xl);
+  box-shadow: var(--ea-shadow);
+}
+
+.auth-logo {
+  width: 60px;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.auth-title {
+  font-family: var(--ea-font-heading);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ea-primary);
+  margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+  font-size: var(--ea-font-size-sm);
+  color: var(--ea-secondary);
+}
+
+/* ── Error pages ── */
+.error-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.error-code {
+  font-family: var(--ea-font-heading);
+  font-size: 8rem;
+  font-weight: 700;
+  color: var(--ea-primary);
+  line-height: 1;
+  opacity: 0.15;
+  margin-bottom: -1rem;
+}
+
+/* ── Liseré drapeau (vert / jaune / rouge) ── */
+.flag-stripe {
+  height: 4px;
+  width: 100%;
+  background: var(--ea-flag-stripe);
+}
+
+/* ── Barre de recherche et filtres des listes ── */
+.ea-search-field {
+  position: relative;
+  min-width: 220px;
+}
+.ea-search-field i {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ea-muted-fg);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.ea-search-field .form-control {
+  padding-left: 2.1rem;
+  border-radius: var(--ea-radius);
+  background-color: var(--ea-surface);
+  font-size: 0.85rem;
+}
+
+.ea-clear-link {
+  font-size: 0.78rem;
+  color: var(--ea-accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.ea-clear-link:hover {
+  text-decoration: underline;
+  color: var(--ea-accent);
+}
+
+.ea-filter-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ea-muted-fg);
+  margin-bottom: 0.3rem;
+}
+
+/* Puce structure (badge sigle sur fond teinté primaire) — tables */
+.ea-chip {
+  display: inline-block;
+  font-family: var(--ea-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--ea-radius-sm);
+  background-color: rgba(var(--ea-primary-rgb), 0.1);
+  color: var(--ea-primary);
+}
+
+/* ── Alpine.js : masque le contenu tant qu'Alpine n'a pas initialisé ── */
+[x-cloak] {
+  display: none !important;
+}
+
+/* ── Animations utilitaires ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 2s linear infinite;
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 991.98px) {
+  .stats-banner .stat-value {
+    font-size: 1.35rem;
+  }
+
+  .layout-navbar .navbar-search-input {
+    width: 180px;
+  }
+  .layout-navbar .navbar-search-input:focus {
+    width: 220px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .stats-banner {
+    border-radius: 0;
+  }
+
+  .stat-card .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+
+/* ============================================================================
+ * e-Absence — Ajouts propres à la plateforme
+ * (tout ce qui précède est la charte de référence, inchangée)
+ * ============================================================================ */
+
+/* ── Page d'accueil / connexion : photo institutionnelle + formulaire ── */
+.ea-auth {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--ea-body-bg);
+}
+
+.ea-auth__photo {
+  position: relative;
+  flex: 1 1 58%;
+  background-size: cover;
+  background-position: 62% center;
+  display: none;
+}
+
+/* Voile dégradé : garde le blason et le drapeau visibles en haut,
+   assombrit le bas pour la lisibilité du message d'accueil. */
+.ea-auth__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(var(--ea-primary-rgb), 0) 40%,
+    rgba(var(--ea-primary-rgb), 0.55) 70%,
+    rgba(var(--ea-primary-rgb), 0.92) 100%);
+}
+
+.ea-auth__photo-texte {
+  position: absolute;
+  left: 3rem;
+  right: 3rem;
+  bottom: 2.5rem;
+  z-index: 1;
+  color: #fff;
+}
+
+.ea-auth__photo-texte .flag-stripe {
+  width: 5rem;
+  height: 5px;
+  border-radius: var(--ea-radius-pill);
+  margin-bottom: 1rem;
+}
+
+.ea-auth__photo-titre {
+  font-family: var(--ea-font-heading);
+  font-weight: 700;
+  font-size: 2.1rem;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.ea-auth__photo-sous-titre {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 34rem;
+  margin-bottom: 0;
+}
+
+.ea-auth__formulaire {
+  flex: 1 1 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+  overflow-y: auto;
+}
+
+.ea-auth__formulaire-interne {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Bandeau photo réduit sur mobile, au-dessus du formulaire */
+.ea-auth__bandeau-mobile {
+  height: 190px;
+  background-size: cover;
+  background-position: 62% 30%;
+  border-radius: var(--ea-radius-xl);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--ea-shadow-sm);
+}
+
+@media (min-width: 992px) {
+  .ea-auth__photo { display: block; }
+  .ea-auth__bandeau-mobile { display: none; }
+}
+
+/* ── Bouton afficher / masquer le mot de passe ── */
+.ea-mdp-bascule {
+  border-color: #dee2e6;
+  background-color: #fff;
+}
+
+/* ── Suivi d'une demande (frise verticale) ── */
+.ea-frise {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.ea-frise__etape {
+  display: flex;
+  gap: 0.85rem;
+  position: relative;
+  padding-bottom: 1.1rem;
+}
+
+.ea-frise__etape:last-child { padding-bottom: 0; }
+
+.ea-frise__etape:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 1.9rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: var(--ea-border);
+}
+
+.ea-frise__pastille {
+  flex: 0 0 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.ea-frise__pastille--success { background: var(--ea-success-light); color: var(--ea-success); }
+.ea-frise__pastille--warning { background: var(--ea-warning-light); color: var(--ea-warning); }
+.ea-frise__pastille--danger  { background: var(--ea-accent-light);  color: var(--ea-accent); }
+
+.ea-frise__titre {
+  font-weight: 600;
+  color: var(--ea-dark);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.ea-frise__date {
+  font-size: 0.75rem;
+  color: var(--ea-muted-fg);
+}
+
+/* ── Liste de définitions des pages de détail ── */
+.ea-details dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ea-muted-fg);
+  margin-bottom: 0.15rem;
+}
+
+.ea-details dd {
+  color: var(--ea-dark);
+  margin-bottom: 1rem;
+}
+
+.ea-details dd:last-child { margin-bottom: 0; }
+
+/* ── Cartes KPI cliquables (tableau de bord secrétaire) ── */
+a.ea-kpi-lien { text-decoration: none; display: block; height: 100%; }
+a.ea-kpi-lien .ea-kpi-card { transition: var(--ea-transition); height: 100%; }
+a.ea-kpi-lien:hover .ea-kpi-card { border-color: rgba(var(--ea-primary-rgb), 0.35); }
+
+/* ── Carte vide / état initial ── */
+.ea-vide {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--ea-muted-fg);
+}
+
+.ea-vide i {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  opacity: 0.45;
+}
+
+/* ── Menus de l'en-tête pilotés par le JS natif de Bootstrap 5 ──
+   La charte de référence force `.ea-header .dropdown-menu { display: block }`
+   parce qu'elle ouvre ces menus avec Alpine.js. Ici, c'est Bootstrap qui
+   ajoute la classe .show à l'ouverture : on rétablit donc l'état fermé. */
+.ea-header .dropdown-menu:not(.show) {
+  display: none;
+}
+
+/* ── Nom de la plateforme : « e-Absence » garde sa casse ── */
+.ea-sidebar__brand-title {
+  text-transform: none;
+  letter-spacing: 0.2px;
+}
+
+/* ── Accueil : la photo reste à la hauteur de l'écran, même quand le
+   formulaire est plus long (inscription), et le texte du mur reste visible. ── */
+.ea-auth__photo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: flex-start;
+  background-position: 90% center;
+}
